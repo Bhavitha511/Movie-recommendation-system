@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+    <h1 class="mb-4">Search Results for "{{ query }}"</h1>
+    {% if shows %}
+        {% for show in shows %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h2 class="card-title">{{ show.title }} <small class="text-muted">({{ show.show_type }})</small></h2>
+                    <h6 class="card-subtitle mb-2 text-muted">Genre: {{ show.genre }} | Rating: {{ show.rating }}</h6>
+                    <p class="card-text">{{ show.description }}</p>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No results found.</p>
+    {% endif %}
+    <a href="/" class="btn btn-secondary mt-3">Back to Home</a>
+</body>
+</html>
+
